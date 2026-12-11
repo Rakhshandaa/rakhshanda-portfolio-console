@@ -30,16 +30,16 @@ export default function App() {
   const exit = () => { leave.current=setTimeout(()=>{ if(!document.activeElement?.classList.contains('key'))setHot(null) },350) }
   const nav = ['work','about','skills','experience','education','certs','leadership']
 
-  return <MotionConfig reducedMotion="user"><div className="max-w-[1320px] mx-auto px-5">
-    <header className="flex flex-wrap items-center justify-between gap-3 py-5">
-      <nav className="flex flex-wrap gap-4 order-3 w-full lg:order-none lg:w-auto">{nav.map(s=><button key={s} onClick={()=>setOpen(s)}>{titles[s]}</button>)}</nav>
-      <Social/>
+  return <MotionConfig reducedMotion="user"><div className="shell max-w-[1320px] mx-auto min-h-[100dvh] flex flex-col">
+    <header className="flex flex-col gap-2.5 pt-[max(1rem,env(safe-area-inset-top))] pb-2 lg:flex-row lg:items-center lg:justify-between lg:gap-3 lg:py-5">
+      <nav className="flex flex-nowrap items-center gap-5 overflow-x-auto whitespace-nowrap w-full py-1 pr-6 no-scrollbar nav-fade lg:w-auto lg:gap-4 lg:overflow-visible lg:py-0 lg:pr-0">{nav.map(s=><button key={s} className="shrink-0 py-1 lg:py-0" onClick={()=>setOpen(s)}>{titles[s]}</button>)}</nav>
+      <div className="flex justify-start lg:justify-end text-sm lg:text-base"><Social/></div>
     </header>
-    <main>
-      <section className="text-center pt-6">
-        <h1 className="text-4xl md:text-6xl font-bold">Hi, I’m <span className="text-[#E4A5CA]">{me.name}</span></h1>
-        <p className="text-stone-400 mt-3">Computer Science student specialising in AI and ML, building full-stack applications.</p>
-        <div className="device">
+    <main className="flex-1">
+      <section className="text-center pt-5 pb-6 sm:pt-6 sm:pb-0">
+        <h1 className="text-[clamp(1.7rem,7.2vw,2.5rem)] sm:text-5xl md:text-6xl font-bold leading-[1.15] md:leading-none tracking-tight md:tracking-normal text-balance">Hi, I’m <span className="text-[#E4A5CA]">{me.name}</span></h1>
+        <p className="text-stone-400 mt-3 text-sm sm:text-base max-w-[34ch] sm:max-w-none mx-auto leading-relaxed">Computer Science student specialising in AI and ML, building full-stack applications.</p>
+        <div className="device mt-4 sm:mt-0 w-[calc(100%+1rem)] -mx-2 sm:w-full sm:mx-auto">
           <img src={art} alt="" />
           <div className="screen"><small><b>{typed===title?'READY':'TYPING'}</b></small>
             <h2 aria-label={title}><span aria-hidden="true">{typed}<i/></span></h2><small>{hot?hints[hot[2]]:'A curious mind. A world of possibilities.'}</small></div>
@@ -52,16 +52,16 @@ export default function App() {
                 <span className="cap" style={{background:face}}><b>{ch}</b><em>{label}</em></span></motion.span></button>})}
         </div>
       </section>
-      <section className="border-t border-white/10 py-16 grid md:grid-cols-2 gap-6">
-        <h2 className="text-4xl font-bold">Good code starts with hello.</h2>
+      <section className="border-t border-white/10 py-10 sm:py-16 grid md:grid-cols-2 gap-6">
+        <h2 className="text-3xl sm:text-4xl font-bold">Good code starts with hello.</h2>
         <div><Contact/></div>
       </section>
     </main>
-    <footer className="border-t border-white/10 py-6 flex flex-wrap justify-between gap-3 text-stone-400"><span>{me.name}, The Portfolio Console</span><Social/></footer>
+    <footer className="border-t border-white/10 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex flex-wrap justify-between gap-3 text-sm sm:text-base text-stone-400"><span>{me.name}, The Portfolio Console</span><Social/></footer>
     {open && <dialog ref={dlg} aria-label={titles[open]} onCancel={e=>{e.preventDefault();close()}}>
       <motion.div className="stage" initial={{opacity:0,y:80,scale:.96,filter:'blur(10px)'}} animate={closing?{opacity:0,y:60,scale:.97,filter:'blur(8px)'}:{opacity:1,y:0,scale:1,filter:'blur(0px)'}} transition={{duration:reduce?0:.45,ease:[.22,1,.36,1]}} onAnimationComplete={finish}>
-        <div className="bar"><nav>{[...nav,'contact'].map(n=><button key={n} aria-current={n===open} onClick={()=>setOpen(n)}>{titles[n]}</button>)}</nav><button className="btn solid" onClick={close}>Back</button></div>
-        <motion.div key={open} className="max-w-6xl mx-auto px-5 pb-24" initial={{opacity:0}} animate={{opacity:1}}>
+        <div className="bar"><nav>{[...nav,'contact'].map(n=><button key={n} className="shrink-0" aria-current={n===open} onClick={()=>setOpen(n)}>{titles[n]}</button>)}</nav><button className="btn solid shrink-0" onClick={close}>Back</button></div>
+        <motion.div key={open} className="max-w-6xl mx-auto px-4 sm:px-5 pb-[calc(5rem+env(safe-area-inset-bottom))]" initial={{opacity:0}} animate={{opacity:1}}>
           {open!=='contact'&&<motion.h2 className="title serif" initial={{y:50,opacity:0}} animate={{y:0,opacity:1}} transition={{delay:.15}}>{titles[open]}</motion.h2>}
           <View/></motion.div></motion.div></dialog>}
     </div></MotionConfig>
