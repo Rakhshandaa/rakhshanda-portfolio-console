@@ -32,7 +32,6 @@ export default function App() {
 
   return <MotionConfig reducedMotion="user"><div className="max-w-[1320px] mx-auto px-5">
     <header className="flex flex-wrap items-center justify-between gap-3 py-5">
-      <strong className="text-xl">rakhshanda<span className="text-[#EC6426]">.</span></strong>
       <nav className="flex flex-wrap gap-4 order-3 w-full lg:order-none lg:w-auto">{nav.map(s=><button key={s} onClick={()=>setOpen(s)}>{titles[s]}</button>)}</nav>
       <Social/>
     </header>
@@ -42,7 +41,7 @@ export default function App() {
         <p className="text-stone-400 mt-3">Computer Science student specialising in AI and ML, building full-stack applications.</p>
         <div className="device">
           <img src={art} alt="" />
-          <div className="screen"><small>{me.short.toUpperCase()} / CREATIVE INDEX<b>{typed===title?'READY':'TYPING'}</b></small>
+          <div className="screen"><small><b>{typed===title?'READY':'TYPING'}</b></small>
             <h2 aria-label={title}><span aria-hidden="true">{typed}<i/></span></h2><small>{hot?hints[hot[2]]:'A curious mind. A world of possibilities.'}</small></div>
           {keys.map((k,n)=>{ const [ch,label,id,col,fg,x,y,w,h]=k, [face,base]=col.split(',')
             return <button key={n} className="key" aria-label={`${label}: ${titles[id]}`} onMouseEnter={()=>enter(k)} onMouseLeave={exit} onFocus={()=>enter(k)} onBlur={exit} onClick={()=>setOpen(id)}
